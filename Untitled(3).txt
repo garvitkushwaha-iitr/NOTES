@@ -1,0 +1,5 @@
+Let 10x + y = d
+x + y = m
+y + 1 = m
+
+So x = 1

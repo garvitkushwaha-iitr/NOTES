@@ -1,0 +1,27 @@
+git init
+git add .
+git commit -m "sh8"
+
+git remote add origin https://fuckthisshit.com
+git branch -M main
+git push -u origin main
+
+git add.
+git commit -m "letsfuck"
+git push
+
+git add sex.txt 		#adds only this file
+git reset sex.txt		#removes this
+
+notepad .gitignore		#opens notepad to save a txt doc with the name given
+
+echo *.o > .gitignore		
+echo *.exe >> .gitignore
+echo libraries/ >> .gitignore
+
+git branch/merge sh8
+merge conflict sh8
+
+git stash 			#save for later
+git stash pop
+

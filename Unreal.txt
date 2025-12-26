@@ -1,0 +1,40 @@
+Hold RMB -  W A S D Q E will move around the world.
+
+LMB - to select
+
+Hold  W E R - for different translation modes
+
+Add button top left
+
+Ctrl + space - custom assets (bottom left - content drawer CD)
+
+Ctrl + b - selected asset location in CD
+
+Details panel - (bottom right) for the selected object
+
+Outliner - list of all assets (can hide and press f for quick focus to the object)
+
+Ctrl + h - hide
+
+Hold LMB + MMB - remove windows
+
+Ctrl + d - duplicate (or alt + drag)
+
+Hold shift - to select multiple objects (control to deselect)
+
+Alt + LMB - rotate around the object
+
+Scroll - zoom
+
+L + LMB - sun
+
+
+BLUEPRINTS
+
+shift + f1 - get mouse in gameplay
+
+Alt + LMB - break nodes 
+
+Hold shift - connect
+
+Ctrl + LMB - change connection

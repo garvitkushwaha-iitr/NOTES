@@ -1,0 +1,88 @@
+//in character.h
+
+protected:
+	
+	//Camera
+	UPROPERTY(EditAnywhere, Category = "Camera")
+	class UCameracomponent* Camera;
+
+	//Movement
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float WalkSpeed = 600.f;
+
+	UPROPERTY(EditAnywhere, Category = "Movement")
+	float SprintSpeed = 2000.f;
+
+	void MoveForward(float InputValue);
+	void MoveRight(float InputValue);
+
+	void StartSprint;
+	void StopSprint;
+
+	//Look
+	void Turn(float InputValue);
+	void LookUp(float InputValue);
+
+-------------------------------------------------------------------------------------
+
+//in character.cpp
+
+//inAcharacter::ACharacter()
+
+	//create camera fix it's position and rotation
+	Camera = CreateDefaultDubobject<UCameraComonent>(TEXT("Player Camera"));
+	Camera->SetupAttachment(RootComponent);
+	Camera->bUsePawnControlRotation = true;
+
+	//Set default walk speed
+	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed
+
+//inbindfunctionality
+
+	//Jump
+	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
+	PlayerInputComponent->BindAction("Jump", IE_Released, this, &ACharacter::StopJumping);
+
+	//Sprint
+	PlayerInputComponent->BindAxis("Sprint", IE_Pressed, this, &Acharacter::StartSprint);
+	PlayerInputComponent->BindAxis("Sprint", IE_Released, this, &Acharacter::StopSprint);
+
+	//Movement
+	PlayerInputComponent->BindAxis("MoveForward", this, &acharacter::MoveForward);
+	PlayerInputComponent->BindAxis("MoveRight", this, &Acharacter::MoveRight);
+
+	//Camera look
+	PlayerInputComponent->BindAxis("Turn", this, &Acharacter::Turn);
+	PlayerInputComponent->BindAxis("LookUp", this, &Acharacter::Lookup);
+
+//newfunctions
+
+void Acharacter::MoveForward(float InputValue)
+{
+	AddMovementInput(GetActorForwardVector(), InputValue);
+}
+
+void Acharacter::MoveRight(float InputValue)
+{
+	AddMovementInput(GetAcotrRightVector(), InputValue);
+}
+
+void Acharater::StartSprint()
+{
+	GetCharacterMovement->MaxWalkSpeed = SprintSpeed;
+}
+
+void Acharacter::StopSprint()
+{
+	GetCharacterMovement->MaxWalkSpeed = SprintSpeed;
+}
+
+void Acharacter::Turn(float InputValue)
+{
+	AddControllerYawInput(InputValue);
+}
+
+void APlayerCharacter::Lookup(float InputValue)
+{
+	AddControllerPitchInput(InputValue);
+}

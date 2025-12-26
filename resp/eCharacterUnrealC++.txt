@@ -1,0 +1,76 @@
+//in PublicDependencyModuleNames add "EnhancedInput"
+
+inputfolder -> inputmappingcontext -> InputAction mapping -> (in actions folder)testaction(down or pressed) -> character class
+
+--------------------------------------------------------------------------------
+
+// in header
+
+protected:
+
+	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+	class UInputMappingContext* InputMapping;
+
+---------------------------------------------------------------------------------
+
+//in cpp
+
+#include "InputMappingContext.h"
+#include "EnhancedInputsubSystems.h"
+#include "EnhancedInputComponent.h"
+
+void APlayerCharacter::BeginPlay()
+{
+	Super::BeginPlay();
+
+	//add input mapping context
+	if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
+		{
+			//add input context
+			Subsystem->AddMappingContext(InputMapping, 0);
+		}
+	}
+}
+
+----------------------------------------------------------------------------------
+
+//in header
+
+protected:
+
+	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+	class UInputMappingContext* InputMapping;
+
+	UPROPERTY(EditAnywhere, Category = "EnhancedInput")
+	class UInputAction* TestAction;
+
+	void TestInput();
+
+-----------------------------------------------------------------------------------
+
+//in cpp
+
+//Called to bind functionality to input
+void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+{
+	Super::SetupPlayerComponent(PlayerInputComponent);
+
+	if (UEnhancedInputComponent* Input = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		Input->BindAction(Testaction, ETriggerEvent::Triggered, this, &eCharacter);
+	}
+}
+
+
+void Acharacter::TestInput()
+{
+	GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Green, "Triggered Event");
+}
+
+--------------------------------------------------------------------------------------
+
+Player folder -> InputCharacter class -> BP_Player -> gamemode asset(default pawn class- BP_Player) -> world settings(gamemode override- our one)
+BP_Player -> Details -> EnhancedInput -> MainMappingContext & TestAction
+

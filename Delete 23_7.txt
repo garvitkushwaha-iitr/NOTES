@@ -1,0 +1,3 @@
+Badminton 5 30
+Volleyball 6 30 or 7 30
+Audio sec ws 7-9
